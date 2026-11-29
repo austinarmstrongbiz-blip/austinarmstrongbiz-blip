@@ -1699,3 +1699,16 @@ a {
     display: none;
   }
 }
+
+/* Photos inside a matchday post: md-r/md-l figures float, md-photos pairs two shots */
+.matchday-callouts figure.md-r img,
+.matchday-callouts figure.md-l img,
+.matchday-callouts .md-photos img {
+  width: 100%;
+  margin: 0;
+  border-radius: 6px;
+}
+.matchday-callouts .md-photos img {
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
