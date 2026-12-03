@@ -30,6 +30,7 @@ async function queryDb(
       },
       body: JSON.stringify(body),
       next: { revalidate: 3600 },
+      signal: AbortSignal.timeout(10000),
     });
     if (!res.ok) {
       console.error(`[notion] ${caller} failed: ${res.status} ${res.statusText}`);
@@ -189,6 +190,7 @@ async function lookupCover(title: string, author: string): Promise<string | null
     if (author) params.set("author", author);
     const res = await fetch(`https://openlibrary.org/search.json?${params}`, {
       next: { revalidate: 86400 },
+      signal: AbortSignal.timeout(5000),
     });
     if (!res.ok) return null;
     const data = await res.json();
