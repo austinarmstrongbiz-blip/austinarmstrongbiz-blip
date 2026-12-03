@@ -194,40 +194,45 @@ export default function RatingsPitch({ ratings }: { ratings: MatchdayRatings }) 
             </div>
           </div>
 
-          <div>
-            <div className="folio" style={{ color: "var(--city-sky)", marginBottom: "0.75rem" }}>
-              Subs used
-            </div>
-            <div style={{ display: "flex", flexDirection: "column", gap: "0.6rem" }}>
-              {ratings.subs.map((p) => (
-                <div key={p.name} style={{ display: "flex", alignItems: "center", gap: "0.75rem" }}>
+          {ratings.subs.length > 0 && (
+            <div>
+              <div className="folio" style={{ color: "var(--city-sky)", marginBottom: "0.75rem" }}>
+                Subs used
+              </div>
+              <div style={{ display: "flex", flexDirection: "column", gap: "0.6rem" }}>
+                {ratings.subs.map((p) => (
                   <div
-                    style={{
-                      width: "2rem",
-                      height: "2rem",
-                      flexShrink: 0,
-                      borderRadius: "50%",
-                      background: ratingColor(p.rating),
-                      color: "#fff",
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "center",
-                      fontFamily: "var(--font-sans)",
-                      fontWeight: 700,
-                      fontSize: "0.8rem",
-                    }}
+                    key={p.name}
+                    style={{ display: "flex", alignItems: "center", gap: "0.75rem" }}
                   >
-                    {p.rating}
+                    <div
+                      style={{
+                        width: "2rem",
+                        height: "2rem",
+                        flexShrink: 0,
+                        borderRadius: "50%",
+                        background: ratingColor(p.rating),
+                        color: "#fff",
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "center",
+                        fontFamily: "var(--font-sans)",
+                        fontWeight: 700,
+                        fontSize: "0.8rem",
+                      }}
+                    >
+                      {p.rating}
+                    </div>
+                    <span
+                      style={{ color: "#fff", fontFamily: "var(--font-sans)", fontSize: "0.9rem" }}
+                    >
+                      {p.name}
+                    </span>
                   </div>
-                  <span
-                    style={{ color: "#fff", fontFamily: "var(--font-sans)", fontSize: "0.9rem" }}
-                  >
-                    {p.name}
-                  </span>
-                </div>
-              ))}
+                ))}
+              </div>
             </div>
-          </div>
+          )}
         </div>
       </div>
     </div>
