@@ -11,7 +11,7 @@ Personal site for Austin Armstrong (austin-armstrong.me). Next.js App Router, Ta
 - `src/lib/notion.ts` — Notion API client for reading list, "thinking" feed, and CV entries. Every fetcher degrades to a static fallback (`src/lib/data.ts`) on API failure instead of rendering blank.
 - `src/lib/substack.ts` — essays source (`SUBSTACK_URL` + post fetching).
 - `src/lib/github.ts` — pulls featured repos for the homepage.
-- `src/components/ui/` — shared client components (`Animate.tsx` for Framer Motion wrappers, `MobileNav`, `NewsletterForm`, `InstagramFeed`, `PrintButton`, `MotionProvider`).
+- `src/components/ui/` — shared client components (`Animate.tsx` for Framer Motion wrappers, `MobileNav`, `NewsletterForm`, `InstagramFeed`, `MotionProvider`).
 
 ## Conventions
 

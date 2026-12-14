@@ -383,6 +383,8 @@ a {
   margin-bottom: 0.75rem;
 }
 .resume-pdf-btn {
+  display: inline-block;
+  text-decoration: none;
   font-family: var(--font-mono);
   font-size: 0.68rem;
   font-weight: 500;

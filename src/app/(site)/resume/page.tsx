@@ -3,80 +3,46 @@ import Image from "next/image";
 import Link from "next/link";
 import { getCVEntries } from "@/lib/notion";
 import { FadeUp, StaggerList, StaggerItem } from "@/components/ui/Animate";
-import PrintButton from "@/components/ui/PrintButton";
+import {
+  RESUME_PDF_FILENAME,
+  RESUME_PDF_PATH,
+  boldsResults,
+  bulletsOf,
+  competencies,
+  contact,
+  educationFallback,
+  formatPeriod,
+  groupEntries,
+  intro,
+  splitResult,
+} from "@/lib/resume";
 
 export const metadata: Metadata = {
   title: "CV",
   description: "Austin Armstrong — curriculum vitae.",
 };
 
-function formatPeriod(startDate: string | null, endDate: string | null, current: boolean): string {
-  const fmt = (d: string) =>
-    new Date(d).toLocaleDateString("en-US", { year: "numeric", month: "short", timeZone: "UTC" });
-  const s = startDate ? fmt(startDate) : "";
-  if (current) return s ? `${s} — Present` : "Present";
-  const e = endDate ? fmt(endDate) : "";
-  return s && e ? `${s} — ${e}` : s || e;
-}
-
-// The result a skimming reader should catch: money, a percent, a multiple, or a big count.
-const RESULT = /\$[\d,.]*\d[BMK]?\+?|\d[\d,.]*%|\d+(?:-\d+)?x\b|\b\d{1,3}(?:,\d{3})+\b/;
-
 // Bold a bullet's first result.
 function WithResult({ text }: { text: string }) {
-  const match = text.match(RESULT);
-  if (!match || match.index === undefined) return <>{text}</>;
+  const parts = splitResult(text);
+  if (!parts) return <>{text}</>;
   return (
     <>
-      {text.slice(0, match.index)}
-      <strong>{match[0]}</strong>
-      {text.slice(match.index + match[0].length)}
+      {parts.before}
+      <strong>{parts.result}</strong>
+      {parts.after}
     </>
   );
 }
 
-const competencies = [
-  {
-    group: "Revenue",
-    skills: [
-      "Enterprise Relationship Management",
-      "Consultative Selling",
-      "Go-to-Market Strategy",
-      "Account Management",
-      "RFI/RFP Writing",
-      "Contract Negotiation",
-    ],
-  },
-  {
-    group: "Finance",
-    skills: [
-      "IT Financial Management",
-      "Financial Forecasting",
-      "Cost Optimization",
-      "Variance Analysis",
-      "GAAP Compliance",
-      "Executive Dashboards",
-      "Capital Planning",
-      "Financial Reporting",
-    ],
-  },
-  {
-    group: "AI & Operations",
-    skills: [
-      "AI / LLMs",
-      "AI Positioning & Messaging",
-      "Process Automation",
-      "RPA",
-      "Data Migration",
-      "Cross-Functional Stakeholder Alignment",
-      "Long-Form Writing",
-    ],
-  },
-  {
-    group: "Tools",
-    skills: ["ApptioOne", "Power BI", "HubSpot", "Apollo.io", "LinkedIn Sales Navigator", "SQL"],
-  },
-];
+// A real PDF file, so it works on phones and in-app browsers where window.print() does not.
+function DownloadPdf({ className }: { className: string }) {
+  return (
+    <a href={RESUME_PDF_PATH} download={RESUME_PDF_FILENAME} className={className}>
+      Download PDF
+    </a>
+  );
+}
 
 const sectionStyle = { paddingTop: "3.5rem" };
 
@@ -120,20 +86,7 @@ function CardHead({
 }
 
 export default async function ResumePage() {
-  const entries = await getCVEntries();
-
-  const isJaba = (organization: string) => /jaba/i.test(organization);
-  const workRank = (role: string, organization: string) => {
-    if (/chief revenue officer/i.test(role)) return 0;
-    if (isJaba(organization)) return 2;
-    return 1;
-  };
-  const work = entries.filter((e) => e.type === "Work");
-  // Pin Chief Revenue Officer to the top and Jaba to the bottom; stable sort keeps the rest date-ordered.
-  work.sort((a, b) => workRank(a.role, a.organization) - workRank(b.role, b.organization));
-  const education = entries.filter((e) => e.type === "Education");
-  const awards = entries.filter((e) => e.type === "Award");
-  const projects = entries.filter((e) => e.type === "Project" || e.type === "Volunteer");
+  const { work, education, awards, projects } = groupEntries(await getCVEntries());
 
   return (
     <>
@@ -142,7 +95,7 @@ export default async function ResumePage() {
       <section className="resume-section" style={{ paddingTop: "4rem", paddingBottom: "3.5rem" }}>
         <div className="container-editorial">
           <div className="resume-pdf no-print">
-            <PrintButton className="resume-pdf-btn" />
+            <DownloadPdf className="resume-pdf-btn" />
           </div>
           <div className="resume-hero">
             <div>
@@ -192,26 +145,24 @@ export default async function ResumePage() {
                     marginBottom: "1.75rem",
                   }}
                 >
-                  I&rsquo;ve managed IT budgets up to $400M at health systems. Now I also run
-                  revenue at Autonomi, where I&rsquo;ve closed enterprise AI contracts and built the
-                  outbound team.
+                  {intro}
                 </p>
                 <div style={{ display: "flex", gap: "0.75rem 2rem", flexWrap: "wrap" }}>
                   <a
-                    href="mailto:austin@austin-armstrong.me"
+                    href={`mailto:${contact.email}`}
                     className="folio"
                     style={{ textDecoration: "none" }}
                   >
-                    austin@austin-armstrong.me
+                    {contact.email}
                   </a>
                   <a
-                    href="https://www.linkedin.com/in/austin-armstrong20/"
+                    href={contact.linkedinUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="folio"
                     style={{ textDecoration: "none" }}
                   >
-                    linkedin.com/in/austin-armstrong20
+                    {contact.linkedinLabel}
                   </a>
                   <span
                     className="folio"
@@ -221,7 +172,7 @@ export default async function ResumePage() {
                       paddingBottom: "1px",
                     }}
                   >
-                    Open to enterprise partnerships &amp; advisory roles
+                    {contact.availability}
                   </span>
                 </div>
               </FadeUp>
@@ -248,9 +199,7 @@ export default async function ResumePage() {
               <SectionHeading>Experience</SectionHeading>
               <StaggerList>
                 {work.map((job) => {
-                  const bullets = job.description
-                    ? job.description.split("\n").filter(Boolean)
-                    : [];
+                  const bullets = bulletsOf(job.description);
                   return (
                     <StaggerItem key={job.id} as="article" className="resume-card">
                       <CardHead
@@ -263,9 +212,12 @@ export default async function ResumePage() {
                         <ul className="resume-bullets">
                           {bullets.map((bullet) => (
                             <li key={bullet}>
-                              {/* Jaba's only figure is a seed target that never closed, so it stays plain. */}
                               <span>
-                                {isJaba(job.organization) ? bullet : <WithResult text={bullet} />}
+                                {boldsResults(job.organization) ? (
+                                  <WithResult text={bullet} />
+                                ) : (
+                                  bullet
+                                )}
                               </span>
                             </li>
                           ))}
@@ -337,8 +289,8 @@ export default async function ResumePage() {
             ) : (
               <div className="resume-card">
                 <CardHead
-                  title="Triple Major: Entrepreneurship, Finance, and Marketing"
-                  organization="Gannon University"
+                  title={educationFallback.role}
+                  organization={educationFallback.organization}
                 />
               </div>
             )}
@@ -386,10 +338,10 @@ export default async function ResumePage() {
             Let&rsquo;s talk.
           </p>
           <div style={{ display: "flex", alignItems: "center", gap: "1.5rem", flexWrap: "wrap" }}>
-            <a href="mailto:austin@austin-armstrong.me" className="btn-yellow">
+            <a href={`mailto:${contact.email}`} className="btn-yellow">
               Email me
             </a>
-            <PrintButton />
+            <DownloadPdf className="btn-yellow" />
             <Link href="/projects" className="folio" style={{ color: "#f9f9f9" }}>
               See my projects
             </Link>
