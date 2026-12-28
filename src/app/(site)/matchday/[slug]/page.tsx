@@ -7,6 +7,7 @@ import { FadeUp } from "@/components/ui/Animate";
 import RatingsPitch from "@/components/matchday/RatingsPitch";
 import MatchStatsBar from "@/components/matchday/MatchStatsBar";
 import PlayerSpotlight from "@/components/matchday/PlayerSpotlight";
+import CalloutWrap from "@/components/matchday/CalloutWrap";
 import MatchdaySignup from "@/components/matchday/MatchdaySignup";
 
 const BASE_URL = "https://austin-armstrong.me";
@@ -231,6 +232,7 @@ export default async function MatchdayPostPage({ params }: { params: Promise<{ s
       {/* ── Body, with the stats bar dropped in after paragraph 1 ─ */}
       <section style={{ paddingTop: "3.5rem", paddingBottom: "5rem" }}>
         <div className="container-editorial">
+          <CalloutWrap />
           <FadeUp>
             <div
               className="essay-body matchday-callouts"
