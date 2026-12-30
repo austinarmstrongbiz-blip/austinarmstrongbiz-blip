@@ -1683,6 +1683,106 @@ a {
   padding-left: 0.7rem;
   font-size: 0.64rem;
 }
+/* Box stretched to the height of the text beside it (set by CalloutWrap) */
+.matchday-callouts .md-fill {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+.matchday-callouts .md-fill.md-player {
+  justify-content: space-between;
+}
+.matchday-callouts .md-fill.md-tiles > div {
+  flex: 1;
+  align-content: center;
+}
+.matchday-callouts .md-fill-lg.md-tiles > p b {
+  font-size: 1.75rem;
+}
+.matchday-callouts .md-fill-lg.md-tiles > div {
+  grid-template-columns: 7.2rem 1fr;
+}
+.matchday-callouts .md-fill-lg.md-tiles strong {
+  font-size: 2.6rem;
+}
+.matchday-callouts .md-fill-lg.md-tiles span {
+  font-size: 0.72rem;
+}
+.matchday-callouts .md-fill-lg.md-player header i {
+  font-size: 2.1rem;
+}
+.matchday-callouts .md-fill-lg.md-player dd {
+  font-size: 1.6rem;
+}
+.matchday-callouts .md-fill-lg.md-player > p {
+  font-size: 1rem;
+}
+/* Tallest version, stat stack: first stat is the headline, the rest sit under it */
+.matchday-callouts .md-fill-hero.md-tiles > p b {
+  font-size: 1.6rem;
+}
+.matchday-callouts .md-fill-hero.md-tiles > div {
+  flex: 1 1 auto;
+  grid-template-columns: 5.4rem 1fr;
+  align-content: center;
+}
+.matchday-callouts .md-fill-hero.md-tiles strong {
+  font-size: 2.3rem;
+}
+.matchday-callouts .md-fill-hero.md-tiles span {
+  font-size: 0.72rem;
+}
+.matchday-callouts .md-fill-hero.md-tiles > p + div {
+  flex-grow: 2;
+  grid-template-columns: 1fr;
+}
+.matchday-callouts .md-fill-hero.md-tiles > p + div strong {
+  font-size: 6.2rem;
+  line-height: 1.05;
+}
+.matchday-callouts .md-fill-hero.md-tiles > p + div span {
+  margin-top: 0.15rem;
+  padding-left: 0;
+  border-left: 0;
+  font-size: 0.8rem;
+}
+/* Tallest version, player card: big surname, stats as full-width rows */
+.matchday-callouts .md-fill-hero.md-player header b {
+  font-size: 3.1rem;
+}
+.matchday-callouts .md-fill-hero.md-player header i {
+  font-size: 2.3rem;
+}
+.matchday-callouts .md-fill-hero.md-player::before {
+  font-size: 11rem;
+  bottom: -2.6rem;
+}
+.matchday-callouts .md-fill-hero.md-player dl {
+  flex: 1;
+  flex-direction: column;
+  margin-top: 1rem;
+  padding-top: 0;
+}
+.matchday-callouts .md-fill-hero.md-player dl > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.5rem 0;
+  border-left: 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+}
+.matchday-callouts .md-fill-hero.md-player dt {
+  font-size: 0.72rem;
+  color: rgba(255, 255, 255, 0.8);
+}
+.matchday-callouts .md-fill-hero.md-player dd {
+  margin: 0;
+  font-size: 2.1rem;
+}
+.matchday-callouts .md-fill-hero.md-player > p {
+  font-size: 1rem;
+}
 @media (max-width: 640px) {
   .matchday-callouts .md-r,
   .matchday-callouts .md-l {
